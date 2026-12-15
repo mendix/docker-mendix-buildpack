@@ -50,8 +50,11 @@ def export_industrial_edge_config_variable():
                     with open("%s%s" % (config_path, file)) as config_file:
                         for line in config_file:
                             name, var = line.partition("=")[::2]
-                            logging.info("Adding Env-variable : %s=%s" % (name.strip(), var.strip()))
-                            os.environ[name.strip()] = var.strip()
+                            name = name.strip()
+                            var = var.strip()
+                            masked_var = '*' * len(var)
+                            logging.info("Adding Env-variable : %s=%s" % (name, masked_var))
+                            os.environ[name] = var
                     
     
 def export_k8s_instance():
