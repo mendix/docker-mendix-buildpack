@@ -52,7 +52,7 @@ def export_industrial_edge_config_variable():
                             name, var = line.partition("=")[::2]
                             name = name.strip()
                             var = var.strip()
-                            masked_var = var[0] + ('*' * (len(var)-1)) if len(var) > 2 else '*' * len(var)
+                            masked_var = '*' * len(var)
                             logging.info("Adding Env-variable : %s=%s" % (name, masked_var))
                             os.environ[name] = var
                     
